@@ -13,7 +13,6 @@ use Symfony\Bundle\FrameworkBundle\Kernel\MicroKernelTrait;
 use Symfony\Component\Config\Loader\LoaderInterface;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
-use Symfony\Component\HttpKernel\Bundle\BundleInterface;
 use Symfony\Component\HttpKernel\Kernel;
 
 use function dirname;
@@ -23,7 +22,6 @@ class TestKernel extends Kernel implements CompilerPassInterface
 {
     use MicroKernelTrait;
 
-    /** @return iterable<BundleInterface> */
     #[Override]
     public function registerBundles(): iterable
     {
