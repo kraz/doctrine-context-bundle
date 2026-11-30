@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Kraz\DoctrineContextBundle\Tests\Fixtures\Migrations\ContextA;
 
-use Doctrine\DBAL\Schema\PrimaryKeyConstraint;
 use Doctrine\DBAL\Schema\Schema;
 use Doctrine\Migrations\AbstractMigration;
 use Override;
@@ -20,19 +19,12 @@ final class Version20260401000000 extends AbstractMigration
     #[Override]
     public function up(Schema $schema): void
     {
-        $table = $schema->createTable('product');
-        $table->addColumn('id', 'integer', ['autoincrement' => true]);
-        $table->addColumn('name', 'string', ['length' => 255]);
-        $table->addPrimaryKeyConstraint(
-            PrimaryKeyConstraint::editor()
-                ->setUnquotedColumnNames('id')
-                ->create(),
-        );
+        $this->addSql('CREATE TABLE product (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, name VARCHAR(255) NOT NULL)');
     }
 
     #[Override]
     public function down(Schema $schema): void
     {
-        $schema->dropTable('product');
+        $this->addSql('DROP TABLE product');
     }
 }

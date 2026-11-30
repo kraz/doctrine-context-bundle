@@ -120,7 +120,7 @@ class DatabaseCreateTest extends KernelTestCase
         $command->mergeApplicationDefinition();
 
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('You can specify only one of the --connection/--conn and --connections/--conns options.');
+        $this->expectExceptionMessageIsOrContains('You can specify only one of the --connection/--conn and --connections/--conns options.');
 
         $input = new ArrayInput(['--connection' => 'alpha', '--connections' => ['beta'], '--if-not-exists' => true], $command->getDefinition());
         $command->run($input, new BufferedOutput());
@@ -134,7 +134,7 @@ class DatabaseCreateTest extends KernelTestCase
         $command->mergeApplicationDefinition();
 
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('You can specify only one of the --connections and --conns options.');
+        $this->expectExceptionMessageIsOrContains('You can specify only one of the --connections and --conns options.');
 
         $input = new ArrayInput(['--connections' => ['alpha'], '--conns' => ['beta'], '--if-not-exists' => true], $command->getDefinition());
         $command->run($input, new BufferedOutput());
@@ -148,7 +148,7 @@ class DatabaseCreateTest extends KernelTestCase
         $command->mergeApplicationDefinition();
 
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('You can specify only one of the --connection/--conn and --connections/--conns options.');
+        $this->expectExceptionMessageIsOrContains('You can specify only one of the --connection/--conn and --connections/--conns options.');
 
         $input = new ArrayInput(['--conn' => 'alpha', '--conns' => ['beta'], '--if-not-exists' => true], $command->getDefinition());
         $command->run($input, new BufferedOutput());
@@ -164,7 +164,7 @@ class DatabaseCreateTest extends KernelTestCase
         $command->mergeApplicationDefinition();
 
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('You can specify only one of the --connection and --conn options.');
+        $this->expectExceptionMessageIsOrContains('You can specify only one of the --connection and --conn options.');
 
         $input = new ArrayInput(['--connection' => 'alpha', '--conn' => 'alpha'], $command->getDefinition());
         $command->run($input, new BufferedOutput());

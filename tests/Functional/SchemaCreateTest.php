@@ -48,7 +48,7 @@ class SchemaCreateTest extends KernelTestCase
 
     public function testSchemaCreateSingleContextCreatesTablesOnlyInTargetDatabase(): void
     {
-        $exitCode = $this->runCommand('doctrine:schema:create --em=alpha');
+        $exitCode = $this->executeCommand('doctrine:schema:create --em=alpha');
 
         self::assertSame(0, $exitCode);
 
@@ -62,7 +62,7 @@ class SchemaCreateTest extends KernelTestCase
 
     public function testSchemaCreateAllContextsCreatesTablesInEachDatabase(): void
     {
-        $exitCode = $this->runCommand('doctrine:schema:create');
+        $exitCode = $this->executeCommand('doctrine:schema:create');
 
         self::assertSame(0, $exitCode);
 
@@ -84,7 +84,7 @@ class SchemaCreateTest extends KernelTestCase
         // --dump-sql prints DDL statements instead of executing them.
         // If the flag is not forwarded to the inner command the schema is created
         // anyway, which the assertion below would catch.
-        $exitCode = $this->runCommand('doctrine:schema:create --em=alpha --dump-sql');
+        $exitCode = $this->executeCommand('doctrine:schema:create --em=alpha --dump-sql');
 
         self::assertSame(0, $exitCode, '--dump-sql must be forwarded to the inner command');
         $this->assertTableNotExists('alpha', 'product');
@@ -92,14 +92,14 @@ class SchemaCreateTest extends KernelTestCase
 
     public function testSchemaCreateDoesNotCreateMigrationTableInTargetDatabase(): void
     {
-        $this->runCommand('doctrine:schema:create --em=alpha');
+        $this->executeCommand('doctrine:schema:create --em=alpha');
 
         $this->assertTableNotExists('alpha', 'zzz_migrations');
     }
 
     public function testSchemaCreateWithEmsRunsOnlySelectedContexts(): void
     {
-        $exitCode = $this->runCommand('doctrine:schema:create --ems=alpha --ems=beta');
+        $exitCode = $this->executeCommand('doctrine:schema:create --ems=alpha --ems=beta');
 
         self::assertSame(0, $exitCode);
 
@@ -110,7 +110,7 @@ class SchemaCreateTest extends KernelTestCase
 
     public function testSchemaCreateWithEmsAcceptsCommaSeparatedValues(): void
     {
-        $exitCode = $this->runCommand('doctrine:schema:create --ems=alpha,beta');
+        $exitCode = $this->executeCommand('doctrine:schema:create --ems=alpha,beta');
 
         self::assertSame(0, $exitCode);
 
@@ -127,7 +127,7 @@ class SchemaCreateTest extends KernelTestCase
         $command->mergeApplicationDefinition();
 
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('You can specify only one of the --em and --ems options.');
+        $this->expectExceptionMessageIsOrContains('You can specify only one of the --em and --ems options.');
 
         $input = new ArrayInput(['--em' => 'alpha', '--ems' => ['beta']], $command->getDefinition());
         $command->run($input, new BufferedOutput());
@@ -135,9 +135,9 @@ class SchemaCreateTest extends KernelTestCase
 
     public function testSchemaValidateSucceedsAfterSchemaCreate(): void
     {
-        $this->runCommand('doctrine:schema:create');
+        $this->executeCommand('doctrine:schema:create');
 
-        $exitCode = $this->runCommand('doctrine:schema:validate');
+        $exitCode = $this->executeCommand('doctrine:schema:validate');
 
         self::assertSame(0, $exitCode, 'Schema validation should succeed after schema:create');
     }

@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace Kraz\DoctrineContextBundle\EventListener;
 
 use Doctrine\DBAL\Schema\AbstractAsset;
-use Doctrine\DBAL\Schema\AbstractNamedObject;
-use Doctrine\DBAL\Schema\AbstractOptionallyNamedObject;
+use Doctrine\DBAL\Schema\NamedObject;
+use Doctrine\DBAL\Schema\OptionallyNamedObject;
 use Doctrine\ORM\Tools\Console\Command\SchemaTool\UpdateCommand;
 use Doctrine\ORM\Tools\Console\Command\ValidateSchemaCommand;
 use Kraz\DoctrineContextBundle\Command\Doctrine\Schema\ValidateSchemaCommand as ValidateSchemaContextCommand;
@@ -27,17 +27,17 @@ final class SchemaFilterListener
     {
     }
 
-    public function __invoke(AbstractAsset|AbstractNamedObject|AbstractOptionallyNamedObject|string $asset): bool
+    public function __invoke(AbstractAsset|NamedObject|OptionallyNamedObject|string $asset): bool
     {
         if (! $this->enabled) {
             return true;
         }
 
-        if ($asset instanceof AbstractNamedObject) {
+        if ($asset instanceof NamedObject) {
             $asset = $asset->getObjectName()->toString();
         }
 
-        if ($asset instanceof AbstractOptionallyNamedObject) {
+        if ($asset instanceof OptionallyNamedObject) {
             $name = $asset->getObjectName()?->toString();
             if ($name === null) {
                 return true;

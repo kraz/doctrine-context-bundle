@@ -25,7 +25,7 @@ class ContextRunnerTest extends TestCase
         $command = new Command('test:unsupported');
 
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('Unsupported CLI command');
+        $this->expectExceptionMessageIsOrContains('Unsupported CLI command');
 
         $runner->run($command, $command, new ArrayInput([]), new NullOutput());
     }
@@ -36,7 +36,7 @@ class ContextRunnerTest extends TestCase
         $command = new Command('test:any');
 
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('Unsupported CLI command');
+        $this->expectExceptionMessageIsOrContains('Unsupported CLI command');
 
         $runner->run($command, $command, new ArrayInput([]), new NullOutput());
     }

@@ -65,7 +65,7 @@ class SchemaDiffTest extends KernelTestCase
         // Create only the migrations metadata table — no entity tables yet.
         // This simulates a fresh environment where doctrine:migrations:sync-metadata-storage
         // has been run but no entity migration has been executed yet.
-        $this->runCommand('doctrine:migrations:sync-metadata-storage --em=alpha');
+        $this->executeCommand('doctrine:migrations:sync-metadata-storage --em=alpha');
 
         $this->assertTableExists('alpha', 'zzz_migrations');
         $this->assertTableNotExists('alpha', 'product');
@@ -77,7 +77,7 @@ class SchemaDiffTest extends KernelTestCase
         // Diff sees: DB has zzz_migrations only; ORM expects product.
         // Without the schema filter: generates DROP zzz_migrations + CREATE product.
         // With the schema filter:    generates CREATE product only.
-        $this->runCommand('doctrine:migrations:diff --em=alpha --no-interaction');
+        $this->executeCommand('doctrine:migrations:diff --em=alpha --no-interaction');
 
         $glob                          = glob($dir . '/Version*.php');
         $newFiles                      = array_values(array_diff($glob !== false ? $glob : [], $before));
@@ -97,7 +97,7 @@ class SchemaDiffTest extends KernelTestCase
     public function testDiffDoesNotIncludeMigrationsTableForAllContexts(): void
     {
         // Create only the migrations metadata tables for every context.
-        $this->runCommand('doctrine:migrations:sync-metadata-storage --no-interaction');
+        $this->executeCommand('doctrine:migrations:sync-metadata-storage --no-interaction');
 
         $dirs = [
             'default' => [__DIR__ . '/../Fixtures/Migrations/Default',   'tag'],
@@ -113,7 +113,7 @@ class SchemaDiffTest extends KernelTestCase
             $before[$ctx] = $glob !== false ? $glob : [];
         }
 
-        $this->runCommand('doctrine:migrations:diff --no-interaction');
+        $this->executeCommand('doctrine:migrations:diff --no-interaction');
 
         foreach ($dirs as $ctx => [$dir, $entityTable]) {
             $glob                          = glob($dir . '/Version*.php');
