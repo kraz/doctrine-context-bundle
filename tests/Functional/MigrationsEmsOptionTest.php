@@ -57,7 +57,7 @@ class MigrationsEmsOptionTest extends KernelTestCase
 
     public function testSyncMetadataWithEmsRunsOnlySelectedContexts(): void
     {
-        $this->runCommand('doctrine:migrations:sync-metadata-storage --ems=alpha --ems=beta');
+        $this->executeCommand('doctrine:migrations:sync-metadata-storage --ems=alpha --ems=beta');
 
         $this->assertTableExists('alpha', 'zzz_migrations');
         $this->assertTableExists('beta', 'zzz_migrations');
@@ -66,7 +66,7 @@ class MigrationsEmsOptionTest extends KernelTestCase
 
     public function testSyncMetadataWithEmsAcceptsCommaSeparatedValues(): void
     {
-        $this->runCommand('doctrine:migrations:sync-metadata-storage --ems=alpha,beta');
+        $this->executeCommand('doctrine:migrations:sync-metadata-storage --ems=alpha,beta');
 
         $this->assertTableExists('alpha', 'zzz_migrations');
         $this->assertTableExists('beta', 'zzz_migrations');
@@ -81,7 +81,7 @@ class MigrationsEmsOptionTest extends KernelTestCase
         $command->mergeApplicationDefinition();
 
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('You can specify only one of the --em and --ems options.');
+        $this->expectExceptionMessageIsOrContains('You can specify only one of the --em and --ems options.');
 
         $input = new ArrayInput(['--em' => 'alpha', '--ems' => ['beta']], $command->getDefinition());
         $command->run($input, new BufferedOutput());

@@ -17,7 +17,7 @@ trait RunsConsoleCommandsTrait
 {
     private Application $application;
 
-    private function runCommand(string $command): int
+    private function executeCommand(string $command): int
     {
         return $this->application->run(new StringInput($command), new BufferedOutput());
     }

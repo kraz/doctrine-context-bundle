@@ -45,7 +45,7 @@ class SchemaFilterDbalTest extends KernelTestCase
 
     public function testSingleContextMigratePreservesMigrationTable(): void
     {
-        $this->runCommand('doctrine:migrations:migrate --conn=alpha --no-interaction');
+        $this->executeCommand('doctrine:migrations:migrate --conn=alpha --no-interaction');
 
         $this->assertTableExists('alpha', 'zzz_migrations');
         $this->assertMigrationRecorded('alpha', 'Kraz\\DoctrineContextBundle\\Tests\\Fixtures\\Migrations\\ContextA\\Version20260401000000');
@@ -56,7 +56,7 @@ class SchemaFilterDbalTest extends KernelTestCase
 
     public function testAllContextsMigratePreservesMigrationTable(): void
     {
-        $this->runCommand('doctrine:migrations:migrate --no-interaction');
+        $this->executeCommand('doctrine:migrations:migrate --no-interaction');
 
         $this->assertTableExists('default', 'zzz_migrations');
         $this->assertMigrationRecorded('default', 'Kraz\\DoctrineContextBundle\\Tests\\Fixtures\\Migrations\\Default\\Version20260401000002');
@@ -70,7 +70,7 @@ class SchemaFilterDbalTest extends KernelTestCase
 
     public function testSingleContextMigrateOnlyAffectsTargetDatabase(): void
     {
-        $this->runCommand('doctrine:migrations:migrate --conn=alpha --no-interaction');
+        $this->executeCommand('doctrine:migrations:migrate --conn=alpha --no-interaction');
 
         $this->assertTableExists('alpha', 'product');
         $this->assertTableNotExists('alpha', 'tag');
@@ -85,7 +85,7 @@ class SchemaFilterDbalTest extends KernelTestCase
 
     public function testAllContextsMigrateIsolatesTablesPerDatabase(): void
     {
-        $this->runCommand('doctrine:migrations:migrate --no-interaction');
+        $this->executeCommand('doctrine:migrations:migrate --no-interaction');
 
         $this->assertTableExists('default', 'tag');
         $this->assertTableNotExists('default', 'product');

@@ -56,7 +56,7 @@ class MigrationsConnsOptionTest extends KernelTestCase
 
     public function testSyncMetadataWithConnsRunsOnlySelectedContexts(): void
     {
-        $this->runCommand('doctrine:migrations:sync-metadata-storage --conns=alpha --conns=beta');
+        $this->executeCommand('doctrine:migrations:sync-metadata-storage --conns=alpha --conns=beta');
 
         $this->assertTableExists('alpha', 'zzz_migrations');
         $this->assertTableExists('beta', 'zzz_migrations');
@@ -65,7 +65,7 @@ class MigrationsConnsOptionTest extends KernelTestCase
 
     public function testSyncMetadataWithConnsAcceptsCommaSeparatedValues(): void
     {
-        $this->runCommand('doctrine:migrations:sync-metadata-storage --conns=alpha,beta');
+        $this->executeCommand('doctrine:migrations:sync-metadata-storage --conns=alpha,beta');
 
         $this->assertTableExists('alpha', 'zzz_migrations');
         $this->assertTableExists('beta', 'zzz_migrations');
@@ -80,7 +80,7 @@ class MigrationsConnsOptionTest extends KernelTestCase
         $command->mergeApplicationDefinition();
 
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('You can specify only one of the --conn and --conns options.');
+        $this->expectExceptionMessageIsOrContains('You can specify only one of the --conn and --conns options.');
 
         $input = new ArrayInput(['--conn' => 'alpha', '--conns' => ['beta']], $command->getDefinition());
         $command->run($input, new BufferedOutput());

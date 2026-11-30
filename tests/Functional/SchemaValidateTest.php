@@ -60,7 +60,7 @@ class SchemaValidateTest extends KernelTestCase
     {
         // With an empty database the sync check would fail (tables are missing).
         // If --skip-sync is not forwarded the exit code would be non-zero.
-        $exitCode = $this->runCommand('doctrine:schema:validate --em=alpha --skip-sync');
+        $exitCode = $this->executeCommand('doctrine:schema:validate --em=alpha --skip-sync');
 
         self::assertSame(0, $exitCode, '--skip-sync must be forwarded to the inner command');
     }
@@ -73,7 +73,7 @@ class SchemaValidateTest extends KernelTestCase
         // Passing both flags together must also exit 0. If either flag is not forwarded to
         // the inner command then at least one check runs against the empty database and the
         // exit code becomes non-zero, catching the regression.
-        $exitCode = $this->runCommand('doctrine:schema:validate --em=alpha --skip-mapping --skip-sync');
+        $exitCode = $this->executeCommand('doctrine:schema:validate --em=alpha --skip-mapping --skip-sync');
 
         self::assertSame(0, $exitCode, '--skip-mapping and --skip-sync must both be forwarded to the inner command');
     }

@@ -44,12 +44,12 @@ class SchemaFilterTest extends KernelTestCase
 
     public function testSchemaUpdateAfterSingleContextMigrateDoesNotDropMigrationTable(): void
     {
-        $this->runCommand('doctrine:migrations:migrate --em=alpha --no-interaction');
+        $this->executeCommand('doctrine:migrations:migrate --em=alpha --no-interaction');
 
         $this->assertTableExists('alpha', 'zzz_migrations');
         $this->assertTableExists('alpha', 'product');
 
-        $this->runCommand('doctrine:schema:update --force --em=alpha');
+        $this->executeCommand('doctrine:schema:update --force --em=alpha');
 
         $this->assertTableExists('alpha', 'zzz_migrations');
         $this->assertTableExists('alpha', 'product');
@@ -57,15 +57,15 @@ class SchemaFilterTest extends KernelTestCase
 
     public function testSchemaUpdateAfterAllContextsMigrateDoesNotDropMigrationTable(): void
     {
-        $this->runCommand('doctrine:migrations:migrate --no-interaction');
+        $this->executeCommand('doctrine:migrations:migrate --no-interaction');
 
         $this->assertTableExists('default', 'zzz_migrations');
         $this->assertTableExists('alpha', 'zzz_migrations');
         $this->assertTableExists('beta', 'zzz_migrations');
 
-        $this->runCommand('doctrine:schema:update --force --em=default');
-        $this->runCommand('doctrine:schema:update --force --em=alpha');
-        $this->runCommand('doctrine:schema:update --force --em=beta');
+        $this->executeCommand('doctrine:schema:update --force --em=default');
+        $this->executeCommand('doctrine:schema:update --force --em=alpha');
+        $this->executeCommand('doctrine:schema:update --force --em=beta');
 
         $this->assertTableExists('default', 'zzz_migrations');
         $this->assertTableExists('alpha', 'zzz_migrations');
@@ -74,7 +74,7 @@ class SchemaFilterTest extends KernelTestCase
 
     public function testSingleContextMigratePreservesMigrationTable(): void
     {
-        $this->runCommand('doctrine:migrations:migrate --em=alpha --no-interaction');
+        $this->executeCommand('doctrine:migrations:migrate --em=alpha --no-interaction');
 
         $this->assertTableExists('alpha', 'zzz_migrations');
         $this->assertMigrationRecorded('alpha', 'Kraz\\DoctrineContextBundle\\Tests\\Fixtures\\Migrations\\ContextA\\Version20260401000000');
@@ -85,7 +85,7 @@ class SchemaFilterTest extends KernelTestCase
 
     public function testAllContextsMigratePreservesMigrationTable(): void
     {
-        $this->runCommand('doctrine:migrations:migrate --no-interaction');
+        $this->executeCommand('doctrine:migrations:migrate --no-interaction');
 
         $this->assertTableExists('default', 'zzz_migrations');
         $this->assertMigrationRecorded('default', 'Kraz\\DoctrineContextBundle\\Tests\\Fixtures\\Migrations\\Default\\Version20260401000002');
@@ -99,7 +99,7 @@ class SchemaFilterTest extends KernelTestCase
 
     public function testSingleContextMigrateOnlyAffectsTargetDatabase(): void
     {
-        $this->runCommand('doctrine:migrations:migrate --em=alpha --no-interaction');
+        $this->executeCommand('doctrine:migrations:migrate --em=alpha --no-interaction');
 
         $this->assertTableExists('alpha', 'product');
         $this->assertTableNotExists('alpha', 'tag');
@@ -114,7 +114,7 @@ class SchemaFilterTest extends KernelTestCase
 
     public function testAllContextsMigrateIsolatesTablesPerDatabase(): void
     {
-        $this->runCommand('doctrine:migrations:migrate --no-interaction');
+        $this->executeCommand('doctrine:migrations:migrate --no-interaction');
 
         $this->assertTableExists('default', 'tag');
         $this->assertTableNotExists('default', 'product');
@@ -131,9 +131,9 @@ class SchemaFilterTest extends KernelTestCase
 
     public function testSchemaUpdateIsolatesTablesPerDatabase(): void
     {
-        $this->runCommand('doctrine:schema:update --force --em=default');
-        $this->runCommand('doctrine:schema:update --force --em=alpha');
-        $this->runCommand('doctrine:schema:update --force --em=beta');
+        $this->executeCommand('doctrine:schema:update --force --em=default');
+        $this->executeCommand('doctrine:schema:update --force --em=alpha');
+        $this->executeCommand('doctrine:schema:update --force --em=beta');
 
         $this->assertTableExists('default', 'tag');
         $this->assertTableNotExists('default', 'product');
@@ -150,18 +150,18 @@ class SchemaFilterTest extends KernelTestCase
 
     public function testSchemaValidateSingleContextDoesNotReportMigrationTable(): void
     {
-        $this->runCommand('doctrine:migrations:migrate --no-interaction');
+        $this->executeCommand('doctrine:migrations:migrate --no-interaction');
 
-        $exitCode = $this->runCommand('doctrine:schema:validate --em=alpha');
+        $exitCode = $this->executeCommand('doctrine:schema:validate --em=alpha');
 
         self::assertSame(0, $exitCode, 'Schema validation for a single context should succeed without reporting the migration table as unmanaged');
     }
 
     public function testSchemaValidateAllContextsDoesNotReportMigrationTable(): void
     {
-        $this->runCommand('doctrine:migrations:migrate --no-interaction');
+        $this->executeCommand('doctrine:migrations:migrate --no-interaction');
 
-        $exitCode = $this->runCommand('doctrine:schema:validate');
+        $exitCode = $this->executeCommand('doctrine:schema:validate');
 
         self::assertSame(0, $exitCode, 'Schema validation for all contexts should succeed without reporting the migration table as unmanaged');
     }
